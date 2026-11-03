@@ -13,6 +13,8 @@ services:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ${SLOW_VOLUMES:?}/prometheus/data:/prometheus
     networks:
+      prom-json-exporter:
+        ipv4_address: 172.21.255.2
       prom-wg:
         ipv4_address: 172.21.1.2
       prom-ext-caddy:
@@ -62,6 +64,24 @@ services:
       homepage.weight: "2"
       kuma.__monitor: '{"name": "Prometheus", "group": "monitoring"}'
 
+  prom-json-exporter:
+    image: quay.io/prometheuscommunity/json-exporter:v0.8.0
+    command:
+      - "--config.file=/config.yml"
+    container_name: prom-json-exporter
+    user: 1210:1210
+    read_only: true
+    restart: unless-stopped
+    volumes:
+      - ${CONFIGS_DIR:?}/prom-json-exporter/json-exporter.yml:/config.yml:ro
+    networks:
+      prom-json-exporter:
+        ipv4_address: 172.21.255.4
+      prom-jellyfin:
+        ipv4_address: 172.21.8.4
+    labels:
+      alloy.enable_logging: "true"
+
 networks:
   prom-wg:
     external: true
@@ -101,3 +121,9 @@ networks:
     external: true
   prom-immich:
     external: true
+  prom-json-exporter:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.21.255.0/24
+          gateway: 172.21.255.1
