@@ -89,6 +89,7 @@ grafana.{$MY_DOMAIN} {
             vars {
                 csp-script-src "'self' 'unsafe-inline' 'unsafe-eval'"
                 csp-style-src "'self' 'unsafe-inline'"
+                csp-worker-src "'self' blob:"
             }
         }
 
