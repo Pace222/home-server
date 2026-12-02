@@ -34,6 +34,10 @@ services:
       homepage.description: "Centralized log aggregation system."
       homepage.weight: "3"
       kuma.__monitor: '{"name": "Loki", "group": "monitoring"}'
+      wud.display.icon: "sh:loki"
+      wud.link.doc: "https://grafana.com/docs/loki/latest/"
+      wud.link.changelog: "https://github.com/grafana/loki/releases"
+      wud.link.upstream: "https://github.com/grafana/loki"
 
   alloy:
     image: grafana/alloy:v1.11.3
@@ -60,6 +64,10 @@ services:
       homepage.description: "Log collection agent for Loki."
       homepage.weight: "4"
       kuma.__monitor: '{"name": "Alloy", "group": "monitoring"}'
+      wud.display.icon: "sh:grafana-alloy"
+      wud.link.doc: "https://grafana.com/docs/alloy/latest/"
+      wud.link.changelog: "https://github.com/grafana/alloy/releases"
+      wud.link.upstream: "https://github.com/grafana/alloy"
 
 networks:
   net-loki:

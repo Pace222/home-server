@@ -22,6 +22,12 @@ services:
       timeout: 5s
     labels:
       alloy.enable_logging: "true"
+      wud.trigger.dockercompose.enabled: "false"
+      wud.tag.include: "$${major}-alpine"
+      wud.display.icon: "sh:postgresql"
+      wud.link.doc: "https://www.postgresql.org/docs/"
+      wud.link.changelog: "https://www.postgresql.org/docs/release/"
+      wud.link.upstream: "https://github.com/postgres/postgres"
 
   server:
     image: ghcr.io/goauthentik/server:2026.5.2
@@ -60,6 +66,11 @@ services:
       homepage.instance.internal.widget.key: "${INT_HOMEPAGE_AUTHENTIK_API_KEY:?}"
       homepage.instance.internal.widget.version: "2"
       kuma.__monitor: '{"name": "Authentik", "url": "https://auth.${MY_DOMAIN:?}/if/flow/auth/?next=%2F", "group": "infra"}'
+      wud.trigger.dockercompose.enabled: "false"
+      wud.display.icon: "sh:authentik"
+      wud.link.doc: "https://docs.goauthentik.io/"
+      wud.link.changelog: "https://docs.goauthentik.io/releases/"
+      wud.link.upstream: "https://github.com/goauthentik/authentik"
 
   worker:
     image: ghcr.io/goauthentik/server:2026.5.2
@@ -87,6 +98,11 @@ services:
     labels:
       alloy.enable_logging: "true"
       kuma.__monitor: '{"name": "Authentik Worker", "group": "infra"}'
+      wud.trigger.dockercompose.enabled: "false"
+      wud.display.icon: "sh:authentik"
+      wud.link.doc: "https://docs.goauthentik.io/"
+      wud.link.changelog: "https://docs.goauthentik.io/releases/"
+      wud.link.upstream: "https://github.com/goauthentik/authentik"
 
 networks:
   prom-authentik:

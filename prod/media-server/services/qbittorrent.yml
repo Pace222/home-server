@@ -46,6 +46,10 @@ services:
       homepage.description: "qBittorrent is a free and reliable P2P BitTorrent client."
       homepage.weight: "500"
       kuma.__monitor: '{"name": "qBittorrent", "group": "media"}'
+      wud.display.icon: "sh:qbittorrent"
+      wud.link.doc: "https://www.qbittorrent.org/"
+      wud.link.changelog: "https://www.qbittorrent.org/news.php"
+      wud.link.upstream: "https://github.com/qbittorrent/qBittorrent"
 
   qui:
     image: ghcr.io/autobrr/qui:v1.10.0
@@ -87,6 +91,10 @@ services:
       homepage.instance.internal.widget.enableLeechSize: "false"
       homepage.weight: "600"
       kuma.__monitor: '{"name": "qui", "group": "media"}'
+      wud.display.icon: "sh:qui"
+      wud.link.doc: "https://getqui.com/docs/intro/"
+      wud.link.changelog: "https://github.com/autobrr/qui/releases"
+      wud.link.upstream: "https://github.com/autobrr/qui"
 
   qbit_manage:
     image: ghcr.io/stuffanthings/qbit_manage:v4.12.0
@@ -119,6 +127,10 @@ services:
       homepage.description: "qBit Manage helps manage tedious tasks in qBittorrent and automate them"
       homepage.weight: "650"
       kuma.__monitor: '{"name": "qbit_manage", "group": "media"}'
+      wud.display.icon: "sh:qbittorrent"
+      wud.link.doc: "https://github.com/StuffAnThings/qbit_manage/wiki"
+      wud.link.changelog: "https://github.com/StuffAnThings/qbit_manage/releases"
+      wud.link.upstream: "https://github.com/StuffAnThings/qbit_manage"
 
 networks:
   prom-qui:

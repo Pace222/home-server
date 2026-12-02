@@ -51,6 +51,10 @@ services:
       homepage.instance.internal.widget.fields: '["pending", "approved", "issues"]'
       homepage.weight: "150"
       kuma.__monitor: '{"name": "Jellyseerr", "url": "https://requests.tv.${MY_DOMAIN:?}/login", "group": "media"}'
+      wud.display.icon: "sh:seerr"
+      wud.link.doc: "https://docs.seerr.dev/"
+      wud.link.changelog: "https://github.com/seerr-team/seerr/releases"
+      wud.link.upstream: "https://github.com/seerr-team/seerr"
 
 networks:
   seerr-out:

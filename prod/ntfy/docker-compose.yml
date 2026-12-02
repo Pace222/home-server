@@ -59,6 +59,10 @@ services:
       homepage.instance.internal.widget.username: "${INT_HOMEPAGE_AUTHENTIK_USERNAME:?}"
       homepage.instance.internal.widget.password: "${INT_HOMEPAGE_AUTHENTIK_PASSWORD:?}"
       kuma.__monitor: '{"name": "ntfy.sh", "url": "https://ntfy.${MY_DOMAIN:?}/v1/health", "group": "infra", "forward_auth": "true"}'
+      wud.display.icon: "sh:ntfy"
+      wud.link.doc: "https://docs.ntfy.sh/"
+      wud.link.changelog: "https://github.com/binwiederhier/ntfy/releases"
+      wud.link.upstream: "https://github.com/binwiederhier/ntfy"
 
   postgresql:
     image: docker.io/library/postgres:18-alpine
@@ -83,6 +87,11 @@ services:
       timeout: 5s
     labels:
       alloy.enable_logging: "true"
+      wud.trigger.dockercompose.enabled: "false"
+      wud.display.icon: "sh:postgresql"
+      wud.link.doc: "https://www.postgresql.org/docs/"
+      wud.link.changelog: "https://www.postgresql.org/docs/release/"
+      wud.link.upstream: "https://github.com/postgres/postgres"
 
 networks:
   prom-ntfy:

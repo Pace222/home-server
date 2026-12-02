@@ -42,6 +42,11 @@ services:
       homepage.instance.internal.widget.expandOneStreamToTwoRows: "true"
       homepage.weight: "100"
       kuma.__monitor: '{"name": "Jellyfin", "url": "https://tv.${MY_DOMAIN:?}/web/", "group": "media"}'
+      wud.trigger.dockercompose.enabled: "false"
+      wud.display.icon: "sh:jellyfin"
+      wud.link.doc: "https://jellyfin.org/docs/"
+      wud.link.changelog: "https://github.com/jellyfin/jellyfin/releases"
+      wud.link.upstream: "https://github.com/jellyfin/jellyfin"
 
 networks:
   prom-jellyfin:

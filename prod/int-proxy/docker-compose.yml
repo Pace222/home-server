@@ -32,6 +32,8 @@ services:
         ipv4_address: 172.19.6.2
       net-int-media:
         ipv4_address: 172.19.8.2
+      net-wud:
+        ipv4_address: 172.19.9.2
       outgoing:
         ipv4_address: 172.19.0.130
     labels:
@@ -43,6 +45,10 @@ services:
       homepage.instance.internal.widget.type: "caddy"
       homepage.instance.internal.widget.url: "http://int-proxy:2019"
       kuma.__monitor: '{"name": "Internal Reverse Proxy", "group": "infra"}'
+      wud.display.icon: "sh:caddy"
+      wud.link.doc: "https://caddyserver.com/docs/"
+      wud.link.changelog: "https://github.com/caddyserver/caddy/releases"
+      wud.link.upstream: "https://github.com/caddyserver/caddy"
 
 networks:
   prom-int-caddy:
@@ -54,6 +60,8 @@ networks:
   net-grafana:
     external: true
   net-int-media:
+    external: true
+  net-wud:
     external: true
   outgoing:
     ipam:

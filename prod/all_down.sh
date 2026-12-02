@@ -1,6 +1,8 @@
 #!/bin/sh
 set -e
 
+docker compose -f wud/docker-compose.yml down
+
 docker compose -f media-server/docker-compose.yml down
 
 docker compose -f drive/docker-compose.yml down

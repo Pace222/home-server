@@ -40,6 +40,10 @@ services:
       homepage.description: "Scraparr is a Prometheus exporter for the *arr stack."
       homepage.weight: "800"
       kuma.__monitor: '{"name": "Scraparr", "group": "monitoring"}'
+      wud.display.icon: "sh:scraparr"
+      wud.link.doc: "https://github.com/thecfu/scraparr"
+      wud.link.changelog: "https://github.com/thecfu/scraparr/releases"
+      wud.link.upstream: "https://github.com/thecfu/scraparr"
 
 networks:
   prom-scraparr:

@@ -41,6 +41,10 @@ services:
       homepage.instance.internal.widget.password: "${INT_HOMEPAGE_AUTHENTIK_PASSWORD:?}"
       homepage.weight: "200"
       kuma.__monitor: '{"name": "Radarr", "group": "media"}'
+      wud.display.icon: "sh:radarr"
+      wud.link.doc: "https://wiki.servarr.com/radarr"
+      wud.link.changelog: "https://github.com/Radarr/Radarr/releases"
+      wud.link.upstream: "https://github.com/Radarr/Radarr"
 
 networks:
   radarr-out:

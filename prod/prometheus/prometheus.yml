@@ -95,3 +95,7 @@ scrape_configs:
   - job_name: "immich_microservices"
     static_configs:
       - targets: ["immich-server:8082"]
+
+  - job_name: "wud"
+    static_configs:
+      - targets: ["wud:3000"]

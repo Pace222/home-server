@@ -1,0 +1,36 @@
+services:
+  wud-dockerproxy:
+    image: tecnativa/docker-socket-proxy:3.4@sha256:0030b50fc00e388977c2bc037ccce15715bf41c9b2a73560ab801d7517c72420
+    container_name: wud-dockerproxy
+    user: 0:0 # required to read docker socket
+    read_only: true
+    restart: unless-stopped
+    environment:
+      CONTAINERS: 1
+      IMAGES: 1
+      INFO: 1
+      VERSION: 1
+      EVENTS: 1
+      PING: 1
+    ports:
+      - "${HOST_IP:?}:2375:2375/tcp" # Used by PROD's WUD
+    volumes:
+      - /run/rootlesskit/docker.socket:/var/run/docker.sock:ro
+    networks:
+      outgoing:
+        ipv4_address: 172.19.9.35
+    tmpfs:
+      - /run
+      - /tmp
+    labels:
+      wud.trigger.dockercompose.enabled: "false"
+      wud.link.doc: "https://github.com/Tecnativa/docker-socket-proxy"
+      wud.link.changelog: "https://github.com/Tecnativa/docker-socket-proxy/releases"
+      wud.link.upstream: "https://github.com/Tecnativa/docker-socket-proxy"
+
+networks:
+  outgoing:
+    ipam:
+      config:
+        - subnet: 172.19.9.32/28
+          gateway: 172.19.9.33

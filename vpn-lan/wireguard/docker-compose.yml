@@ -27,6 +27,12 @@ services:
       net.ipv4.ip_forward: 1
     tmpfs:
       - /run:exec
+    labels:
+      wud.trigger.dockercompose.enabled: "false"
+      wud.display.icon: "sh:wireguard"
+      wud.link.doc: "https://hub.docker.com/r/linuxserver/wireguard"
+      wud.link.changelog: "https://github.com/linuxserver/docker-wireguard/releases"
+      wud.link.upstream: "https://github.com/linuxserver/docker-wireguard"
 
 networks:
   outgoing:

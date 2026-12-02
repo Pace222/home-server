@@ -53,6 +53,8 @@ services:
         ipv4_address: 172.21.18.2
       prom-immich:
         ipv4_address: 172.21.19.2
+      prom-wud:
+        ipv4_address: 172.21.20.2
     labels:
       alloy.enable_logging: "true"
       homepage.group: "Monitoring"
@@ -63,6 +65,10 @@ services:
       homepage.instance.internal.widget.url: "http://prometheus:9090"
       homepage.weight: "2"
       kuma.__monitor: '{"name": "Prometheus", "group": "monitoring"}'
+      wud.display.icon: "sh:prometheus"
+      wud.link.doc: "https://prometheus.io/docs/introduction/overview/"
+      wud.link.changelog: "https://github.com/prometheus/prometheus/releases"
+      wud.link.upstream: "https://github.com/prometheus/prometheus"
 
   prom-json-exporter:
     image: quay.io/prometheuscommunity/json-exporter:v0.8.0
@@ -81,6 +87,10 @@ services:
         ipv4_address: 172.21.8.4
     labels:
       alloy.enable_logging: "true"
+      wud.display.icon: "sh:prometheus"
+      wud.link.doc: "https://github.com/prometheus-community/json_exporter"
+      wud.link.changelog: "https://github.com/prometheus-community/json_exporter/releases"
+      wud.link.upstream: "https://github.com/prometheus-community/json_exporter"
 
 networks:
   prom-wg:
@@ -120,6 +130,8 @@ networks:
   prom-ntfy:
     external: true
   prom-immich:
+    external: true
+  prom-wud:
     external: true
   prom-json-exporter:
     internal: true

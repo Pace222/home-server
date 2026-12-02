@@ -38,6 +38,10 @@ services:
       homepage.instance.external.description: "This very homepage!"
       homepage.instance.internal.description: "The external homepage... displaying only a subset of available information!"
       kuma.__monitor: '{"name": "Homepage", "url": "https://${MY_DOMAIN:?}"}'
+      wud.display.icon: "sh:homepage"
+      wud.link.doc: "https://gethomepage.dev/"
+      wud.link.changelog: "https://github.com/gethomepage/homepage/releases"
+      wud.link.upstream: "https://github.com/gethomepage/homepage"
 
   ext-homepage-dockerproxy:
     image: tecnativa/docker-socket-proxy:v0.4.1
@@ -57,6 +61,9 @@ services:
       - /tmp
     labels:
       alloy.enable_logging: "true"
+      wud.link.doc: "https://github.com/Tecnativa/docker-socket-proxy"
+      wud.link.changelog: "https://github.com/Tecnativa/docker-socket-proxy/releases"
+      wud.link.upstream: "https://github.com/Tecnativa/docker-socket-proxy"
 
 networks:
   net-ext-homepage:

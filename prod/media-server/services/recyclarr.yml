@@ -31,6 +31,10 @@ services:
       homepage.description: "Recyclarr is a tool to update and sync your Radarr and Sonarr custom formats."
       homepage.weight: "250"
       kuma.__monitor: '{"name": "Recyclarr", "group": "media"}'
+      wud.display.icon: "sh:recyclarr"
+      wud.link.doc: "https://recyclarr.dev/"
+      wud.link.changelog: "https://github.com/recyclarr/recyclarr/releases"
+      wud.link.upstream: "https://github.com/recyclarr/recyclarr"
 
 networks:
   recyclarr-out:

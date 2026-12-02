@@ -45,6 +45,10 @@ services:
       homepage.instance.internal.widget.version: "2"
       homepage.weight: "50"
       kuma.__monitor: '{"name": "Immich", "url": "https://photos.${MY_DOMAIN:?}", "group": "drive"}'
+      wud.display.icon: "sh:immich"
+      wud.link.doc: "https://docs.immich.app/"
+      wud.link.changelog: "https://immich.app/blog"
+      wud.link.upstream: "https://github.com/immich-app/immich"
 
   immich-ml:
     image: ghcr.io/immich-app/immich-machine-learning:v3.1.0
@@ -68,6 +72,10 @@ services:
     labels:
       alloy.enable_logging: "true"
       kuma.__monitor: '{"name": "Immich - Machine Learning", "group": "drive"}'
+      wud.display.icon: "sh:immich"
+      wud.link.doc: "https://docs.immich.app/"
+      wud.link.changelog: "https://immich.app/blog"
+      wud.link.upstream: "https://github.com/immich-app/immich"
 
   immich-redis:
     image: docker.io/valkey/valkey:9@sha256:8e8d64b405ce18f41b8e5ee20aa4687a8ed0022d1298f2ce31cdcf3a76e09411
@@ -84,6 +92,12 @@ services:
       test: redis-cli ping || exit 1
     labels:
       alloy.enable_logging: "true"
+      wud.trigger.dockercompose.enabled: "false"
+      wud.tag.include: "(?!)" # ignore all tags: follow docs' docker-compose
+      wud.display.icon: "sh:valkey"
+      wud.link.doc: "https://valkey.io/docs/"
+      wud.link.changelog: "https://github.com/valkey-io/valkey/releases"
+      wud.link.upstream: "https://github.com/valkey-io/valkey"
 
   immich-postgresql:
     image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
@@ -108,6 +122,12 @@ services:
       - /tmp
     labels:
       alloy.enable_logging: "true"
+      wud.trigger.dockercompose.enabled: "false"
+      wud.tag.include: "(?!)" # ignore all tags: follow docs' docker-compose
+      wud.display.icon: "sh:postgresql"
+      wud.link.doc: "https://www.postgresql.org/docs/"
+      wud.link.changelog: "https://www.postgresql.org/docs/release/"
+      wud.link.upstream: "https://github.com/postgres/postgres"
 
 networks:
   prom-immich:

@@ -22,6 +22,10 @@ services:
       homepage.description: "Container Advisor (cAdvisor) provides container resource usage and performance characteristics."
       homepage.weight: "5"
       kuma.__monitor: '{"name": "cAdvisor", "group": "monitoring"}'
+      wud.display.icon: "sh:cadvisor"
+      wud.link.doc: "https://github.com/google/cadvisor/blob/master/docs/running.md"
+      wud.link.changelog: "https://github.com/google/cadvisor/releases"
+      wud.link.upstream: "https://github.com/google/cadvisor"
 
   node-exporter:
     image: quay.io/prometheus/node-exporter:v1.9.1
@@ -44,6 +48,10 @@ services:
       homepage.description: "Prometheus exporter for hardware and OS metrics exposed by *NIX kernels."
       homepage.weight: "6"
       kuma.__monitor: '{"name": "Node Exporter", "group": "monitoring"}'
+      wud.display.icon: "sh:prometheus"
+      wud.link.doc: "https://prometheus.io/docs/guides/node-exporter/"
+      wud.link.changelog: "https://github.com/prometheus/node_exporter/releases"
+      wud.link.upstream: "https://github.com/prometheus/node_exporter"
 
 networks:
   prom-cadvisor:

@@ -19,6 +19,12 @@ services:
         ipv4_address: 172.18.9.18
       uptime-outgoing:
         ipv4_address: 172.18.9.130
+    labels:
+      wud.trigger.dockercompose.enabled: "false"
+      wud.display.icon: "sh:uptime-kuma"
+      wud.link.doc: "https://github.com/louislam/uptime-kuma/wiki"
+      wud.link.changelog: "https://github.com/louislam/uptime-kuma/releases"
+      wud.link.upstream: "https://github.com/louislam/uptime-kuma"
 
   uptime-db:
     image: mariadb:12.2.2
@@ -42,6 +48,12 @@ services:
       interval: 10s
       timeout: 5s
       retries: 3
+    labels:
+      wud.trigger.dockercompose.enabled: "false"
+      wud.display.icon: "sh:mariadb"
+      wud.link.doc: "https://hub.docker.com/_/mariadb"
+      wud.link.changelog: "https://github.com/MariaDB/server/releases"
+      wud.link.upstream: "https://github.com/MariaDB/server"
 
 networks:
   net-uptime:

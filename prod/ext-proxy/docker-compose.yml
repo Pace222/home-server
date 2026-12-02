@@ -46,6 +46,10 @@ services:
       homepage.icon: "caddy.png"
       homepage.description: "Reverse proxy for external services."
       kuma.__monitor: '{"name": "Reverse Proxy", "group": "infra"}'
+      wud.display.icon: "sh:caddy"
+      wud.link.doc: "https://caddyserver.com/docs/"
+      wud.link.changelog: "https://github.com/caddyserver/caddy/releases"
+      wud.link.upstream: "https://github.com/caddyserver/caddy"
 
 networks:
   prom-ext-caddy:

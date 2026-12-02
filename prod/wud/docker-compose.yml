@@ -1,0 +1,127 @@
+services:
+  wud:
+    image: getwud/wud:9.10.1
+    container_name: wud
+    user: 1199:1199 # Don't change me: pacemox grants write access (via ACLs) to /stacks for this user
+    read_only: true
+    restart: unless-stopped
+    depends_on:
+      wud-dockerproxy:
+        condition: service_started
+    env_file:
+      - ${SECRETS_DIR:?}/wud/.env
+      - ./triggers.env
+    environment:
+      # OIDC-related configuration is set in the .env file
+      TZ: "Europe/Zurich"
+      WUD_LOG_FORMAT: "json"
+
+      WUD_PROMETHEUS_ENABLED: "true"
+      WUD_PROMETHEUS_AUTH: "false"
+
+      WUD_WATCHER_PROD_HOST: "wud-dockerproxy"
+      WUD_WATCHER_PROD_PORT: "2375"
+      WUD_WATCHER_PROD_WATCHEVENTS: "true"
+      WUD_WATCHER_PROD_INCLUDE: "label:^com.docker.compose" # Don't watch standalone containers, only compose stacks
+      WUD_WATCHER_MGMT_HOST: "${MGMT_IP:?}"
+      WUD_WATCHER_MGMT_PORT: "2375"
+      WUD_WATCHER_MGMT_WATCHEVENTS: "true"
+      WUD_WATCHER_MGMT_INCLUDE: "label:^com.docker.compose" # Don't watch standalone containers, only compose stacks
+      WUD_WATCHER_STATUS_HOST: "${STATUS_IP:?}"
+      WUD_WATCHER_STATUS_PORT: "2375"
+      WUD_WATCHER_STATUS_WATCHEVENTS: "true"
+      WUD_WATCHER_STATUS_INCLUDE: "label:^com.docker.compose" # Don't watch standalone containers, only compose stacks
+      WUD_WATCHER_TUNADRI_HOST: "${TUNADRI_IP:?}"
+      WUD_WATCHER_TUNADRI_PORT: "2375"
+      WUD_WATCHER_TUNADRI_WATCHEVENTS: "true"
+      WUD_WATCHER_TUNADRI_INCLUDE: "label:^com.docker.compose" # Don't watch standalone containers, only compose stacks
+      WUD_WATCHER_VPNLAN_HOST: "${VPNLAN_IP:?}"
+      WUD_WATCHER_VPNLAN_PORT: "2375"
+      WUD_WATCHER_VPNLAN_WATCHEVENTS: "true"
+      WUD_WATCHER_VPNLAN_INCLUDE: "label:^com.docker.compose" # Don't watch standalone containers, only compose stacks
+
+      # Triggers are set in the triggers.env file
+      # Below are because of environment variables expansion
+      WUD_TRIGGER_NTFY_NEWVERSION_URL: "https://ntfy.${MY_DOMAIN:?}"
+      WUD_TRIGGER_NTFY_UPDATEONPATCH_URL: "https://ntfy.${MY_DOMAIN:?}"
+      WUD_TRIGGER_NTFY_SUCCESSFUL_URL: "https://ntfy.${MY_DOMAIN:?}"
+      WUD_TRIGGER_NTFY_FAILURE_URL: "https://ntfy.${MY_DOMAIN:?}"
+      WUD_TRIGGER_DOCKERCOMPOSE_UPDATABLE_PATHMAPPING_HOST: "${DOCKERS_DIR:?}"
+      WUD_TRIGGER_DOCKERCOMPOSE_UPDATABLE_PATHMAPPING_CONTAINER: "/stacks"
+      WUD_TRIGGER_DOCKERCOMPOSE_UPDATEONPATCH_PATHMAPPING_HOST: "${DOCKERS_DIR:?}"
+      WUD_TRIGGER_DOCKERCOMPOSE_UPDATEONPATCH_PATHMAPPING_CONTAINER: "/stacks"
+      WUD_TRIGGER_DOCKERCOMPOSE_ALWAYSUPDATE_PATHMAPPING_HOST: "${DOCKERS_DIR:?}"
+      WUD_TRIGGER_DOCKERCOMPOSE_ALWAYSUPDATE_PATHMAPPING_CONTAINER: "/stacks"
+    volumes:
+      - ${SLOW_VOLUMES:?}/wud/store:/store
+      - ${DOCKERS_DIR:?}:/stacks
+    networks:
+      prom-wud:
+        ipv4_address: 172.21.20.3
+      net-wud:
+        ipv4_address: 172.19.9.4
+      internal:
+        ipv4_address: 172.19.9.18
+      outgoing:
+        ipv4_address: 172.19.9.34
+    labels:
+      alloy.enable_logging: "true"
+      homepage.group: "Monitoring"
+      homepage.name: "What's Up Docker"
+      homepage.icon: "sh-wud.png"
+      homepage.instance.internal.href: "https://updates.${MY_DOMAIN:?}"
+      homepage.description: "What's Up Docker keeps your Docker containers up to date."
+      homepage.instance.internal.widget.type: "whatsupdocker"
+      homepage.instance.internal.widget.url: "https://updates.${MY_DOMAIN:?}"
+      homepage.instance.internal.widget.key: "${INT_HOMEPAGE_WUD_API_KEY:?}"
+      kuma.__monitor: '{"name": "What''s Up Docker", "group": "monitoring"}'
+      wud.display.icon: "sh:wud"
+      wud.link.doc: "https://getwud.app/docs/"
+      wud.link.changelog: "https://github.com/getwud/wud/releases"
+      wud.link.upstream: "https://github.com/getwud/wud"
+
+  wud-dockerproxy:
+    image: tecnativa/docker-socket-proxy:3.4@sha256:0030b50fc00e388977c2bc037ccce15715bf41c9b2a73560ab801d7517c72420
+    container_name: wud-dockerproxy
+    user: 0:0 # required to read docker socket
+    read_only: true
+    restart: unless-stopped
+    environment:
+      CONTAINERS: 1
+      IMAGES: 1
+      INFO: 1
+      VERSION: 1
+      EVENTS: 1
+      PING: 1
+
+      POST: 1
+    volumes:
+      - /run/rootlesskit/docker.socket:/var/run/docker.sock:ro
+    networks:
+      internal:
+        ipv4_address: 172.19.9.19
+    tmpfs:
+      - /run
+      - /tmp
+    labels:
+      alloy.enable_logging: "true"
+      wud.link.doc: "https://github.com/Tecnativa/docker-socket-proxy"
+      wud.link.changelog: "https://github.com/Tecnativa/docker-socket-proxy/releases"
+      wud.link.upstream: "https://github.com/Tecnativa/docker-socket-proxy"
+
+networks:
+  prom-wud:
+    external: true
+  net-wud:
+    external: true
+  internal:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.19.9.16/28
+          gateway: 172.19.9.17
+  outgoing:
+    ipam:
+      config:
+        - subnet: 172.19.9.32/28
+          gateway: 172.19.9.33

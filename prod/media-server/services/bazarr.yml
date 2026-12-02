@@ -41,6 +41,10 @@ services:
       homepage.instance.internal.widget.password: "${INT_HOMEPAGE_AUTHENTIK_PASSWORD:?}"
       homepage.weight: "275"
       kuma.__monitor: '{"name": "Bazarr", "group": "media"}'
+      wud.display.icon: "sh:bazarr"
+      wud.link.doc: "https://wiki.bazarr.media/"
+      wud.link.changelog: "https://github.com/morpheus65535/bazarr/releases"
+      wud.link.upstream: "https://github.com/morpheus65535/bazarr"
 
 networks:
   bazarr-out:

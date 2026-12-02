@@ -24,6 +24,7 @@ services:
       homepage.description: "Monitor firewall logs and send alerts."
       homepage.weight: "7"
       kuma.__monitor: '{"name": "Firewall monitoring", "group": "monitoring"}'
+      wud.display.icon: "carbon:firewall"
 
 networks:
   net-fw-monitor:

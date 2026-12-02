@@ -13,3 +13,8 @@ services:
     labels:
       alloy.enable_logging: "true"
       kuma.__monitor: '{"name": "Apache Tika", "group": "drive"}'
+      wud.trigger.dockercompose.enabled: "false"
+      wud.display.icon: "sh:apache-tika"
+      wud.link.doc: "https://tika.apache.org/docs"
+      wud.link.changelog: "https://tika.apache.org"
+      wud.link.upstream: "https://github.com/apache/tika"

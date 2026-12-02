@@ -24,3 +24,8 @@ services:
       timeout: 5s
     labels:
       alloy.enable_logging: "true"
+      wud.trigger.dockercompose.enabled: "false"
+      wud.display.icon: "sh:postgresql"
+      wud.link.doc: "https://www.postgresql.org/docs/"
+      wud.link.changelog: "https://www.postgresql.org/docs/release/"
+      wud.link.upstream: "https://github.com/postgres/postgres"

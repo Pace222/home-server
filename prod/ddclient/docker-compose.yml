@@ -29,6 +29,10 @@ services:
       homepage.instance.internal.href: "${INT_HOMEPAGE_DDCLIENT_URL:?}"
       homepage.description: "Update DNS records dynamically."
       kuma.__monitor: '{"name": "ddclient", "group": "infra"}'
+      wud.display.icon: "sh:ddclient"
+      wud.link.doc: "https://ddclient.net/"
+      wud.link.changelog: "https://github.com/ddclient/ddclient/releases"
+      wud.link.upstream: "https://github.com/ddclient/ddclient"
 
 networks:
   net-ddclient:

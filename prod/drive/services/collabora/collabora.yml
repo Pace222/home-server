@@ -105,6 +105,12 @@ services:
       homepage.description: "Collabora Online is a LibreOffice-based online office suite, allowing you to edit documents in real-time with others."
       homepage.weight: "300"
       kuma.__monitor: '{"name": "Collabora Online", "url": "https://${COLLABORA_SUBDOMAIN:?}.${MY_DOMAIN:?}", "group": "drive"}'
+      wud.trigger.dockercompose.enabled: "false"
+      wud.tag.include: "(?!)" # ignore all tags: follow docs' docker-compose
+      wud.display.icon: "thesvg-color:collabora-online"
+      wud.link.doc: "https://sdk.collaboraonline.com/contents.html"
+      wud.link.changelog: "https://github.com/CollaboraOnline/online/releases"
+      wud.link.upstream: "https://github.com/CollaboraOnline/online"
 
 networks:
   prom-collaboration:

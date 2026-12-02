@@ -158,6 +158,7 @@ create_networks() {
     docker network create --internal  --subnet=172.19.6.0/26  --gateway=172.19.6.1 net-grafana
     docker network create --internal  --subnet=172.19.7.0/26  --gateway=172.19.7.1 net-loki
     docker network create --internal  --subnet=172.19.8.0/28  --gateway=172.19.8.1 net-int-media
+    docker network create --internal  --subnet=172.19.9.0/28  --gateway=172.19.9.1 net-wud
 
     # 172.20.0.0/16 used by VPN-LAN's WireGuard
 
@@ -181,6 +182,7 @@ create_networks() {
     docker network create --internal --subnet=172.21.17.0/24 --gateway=172.21.17.1 prom-collabora
     docker network create --internal --subnet=172.21.18.0/24 --gateway=172.21.18.1 prom-ntfy
     docker network create --internal --subnet=172.21.19.0/24 --gateway=172.21.19.1 prom-immich
+    docker network create --internal --subnet=172.21.20.0/24 --gateway=172.21.20.1 prom-wud
 
     # 172.22.0.0/16 used by TUN-ADRI's WireGuard
 }

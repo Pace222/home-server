@@ -72,6 +72,10 @@ services:
       homepage.widget.slug: "default"
       homepage.weight: "0"
       kuma.__monitor: '{"name": "AutoKuma", "group": "infra"}'
+      wud.display.icon: "sh:uptime-kuma"
+      wud.link.doc: "https://autokuma.bigboot.dev/dev/"
+      wud.link.changelog: "https://github.com/bigboot/AutoKuma/releases"
+      wud.link.upstream: "https://github.com/bigboot/AutoKuma"
 
       kuma.prod.docker_host.name: "PROD Docker socket"
       kuma.prod.docker_host.connection_type: "tcp"
@@ -109,6 +113,9 @@ services:
       - /tmp
     labels:
       alloy.enable_logging: "true"
+      wud.link.doc: "https://github.com/Tecnativa/docker-socket-proxy"
+      wud.link.changelog: "https://github.com/Tecnativa/docker-socket-proxy/releases"
+      wud.link.upstream: "https://github.com/Tecnativa/docker-socket-proxy"
 
 networks:
   autokuma-dockerproxy:

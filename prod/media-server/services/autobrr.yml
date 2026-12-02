@@ -46,6 +46,10 @@ services:
       homepage.instance.internal.widget.key: "${INT_HOMEPAGE_AUTOBRR_API_KEY:?}"
       homepage.weight: "700"
       kuma.__monitor: '{"name": "Autobrr", "group": "media"}'
+      wud.display.icon: "sh:autobrr"
+      wud.link.doc: "https://autobrr.com/"
+      wud.link.changelog: "https://github.com/autobrr/autobrr/releases"
+      wud.link.upstream: "https://github.com/autobrr/autobrr"
 
 networks:
   prom-autobrr:

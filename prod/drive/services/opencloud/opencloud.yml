@@ -89,6 +89,11 @@ services:
       homepage.description: "OpenCloud is a self-hosted Drive/Dropbox alternative that syncs files across devices and allows sharing and collaboration on files."
       homepage.weight: "100"
       kuma.__monitor: '{"name": "OpenCloud", "url": "https://${OC_SUBDOMAIN:?}.${MY_DOMAIN:?}", "group": "drive"}'
+      wud.trigger.dockercompose.enabled: "false"
+      wud.display.icon: "sh:opencloud"
+      wud.link.doc: "https://docs.opencloud.eu/"
+      wud.link.changelog: "https://github.com/opencloud-eu/opencloud/releases"
+      wud.link.upstream: "https://github.com/opencloud-eu/opencloud"
 
 networks:
   prom-opencloud:
