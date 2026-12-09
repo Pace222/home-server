@@ -47,12 +47,11 @@ services:
         condition: service_healthy
     volumes:
       - ./config.alloy:/etc/alloy/config.alloy:ro
+      - ${SLOW_VOLUMES:?}/loki/alloy-data:/var/lib/alloy/data
       - /run/rootlesskit/docker.socket:/var/run/docker.sock:ro
     networks:
       alloy-loki:
         ipv4_address: 172.19.7.67
-    tmpfs:
-      - /var/lib/alloy/data
     labels:
       alloy.enable_logging: "true"
       homepage.group: "Monitoring"
