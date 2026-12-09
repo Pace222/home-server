@@ -1,6 +1,6 @@
 services:
   wud:
-    image: getwud/wud:9.10.1
+    image: getwud/wud:9.10.1@sha256:82477ec824f85e9f40eb7040ead096eb38237c2a7f2d37b235b8fc2d7a4271f0
     container_name: wud
     user: 1199:1199 # Don't change me: pacemox grants write access (via ACLs) to /stacks for this user
     read_only: true

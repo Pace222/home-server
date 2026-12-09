@@ -1,6 +1,6 @@
 services:
   jellyfin:
-    image: jellyfin/jellyfin:10.11.8
+    image: jellyfin/jellyfin:12.4@sha256:7da5184caa38c553f219f6772476540081f392a68049e2b68c923f6daf877f8e
     container_name: jellyfin
     user: 1187:65537 # host's `media` <-> container's 65537
     group_add:
@@ -34,6 +34,7 @@ services:
       homepage.instance.internal.widget.type: "jellyfin"
       homepage.instance.internal.widget.url: "https://tv.${MY_DOMAIN:?}"
       homepage.instance.internal.widget.key: "${INT_HOMEPAGE_JELLYFIN_API_KEY:?}"
+      homepage.instance.internal.widget.version: "2"
       homepage.instance.internal.widget.enableBlocks: "true"
       homepage.instance.internal.widget.enableNowPlaying: "true"
       homepage.instance.internal.widget.enableUser: "true"

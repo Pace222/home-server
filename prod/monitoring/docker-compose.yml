@@ -1,6 +1,6 @@
 services:
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.52.1
+    image: ghcr.io/google/cadvisor:v0.61.1@sha256:9def5b7a01cbf75bad93197bacc08f8e9139223c02083c940dbbd4811a48fb1b
     container_name: cadvisor
     user: 0:0 # required to read docker socket
     read_only: true
@@ -28,7 +28,7 @@ services:
       wud.link.upstream: "https://github.com/google/cadvisor"
 
   node-exporter:
-    image: quay.io/prometheus/node-exporter:v1.9.1
+    image: quay.io/prometheus/node-exporter:v1.13.1-distroless@sha256:6a6f3d5827f79bf08ac881f2914cec36a1e3b77b9eeb4891bfb847bdfda86123
     command: "--path.rootfs=/host"
     container_name: node-exporter
     user: 2217:2217

@@ -1,6 +1,6 @@
 services:
   wireguard:
-    image: linuxserver/wireguard:1.0.20250521
+    image: linuxserver/wireguard:1.0.20260223@sha256:6762d8bbddd71ba8ded59e16e9d22afe1fc678c8838a9489d9332257289ad544
     container_name: wireguard
     user: 0:0 # required
     read_only: true

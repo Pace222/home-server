@@ -1,0 +1,23 @@
+services:
+  yjs:
+    image: opencloudeu/yjs:1.1.1@sha256:20f74130d02b0af94912584aaf8020b982924ad39f3c16cfd046105d32b10ce9
+    container_name: yjs
+    user: 2188:2188
+    read_only: true
+    restart: unless-stopped
+    stop_grace_period: 20s
+    environment:
+      PORT: "1234"
+      OPENCLOUD_URL: http://opencloud:9200
+      SHUTDOWN_GRACE_PERIOD_MS: "15000"
+    networks:
+      opencloud-yjs:
+        ipv4_address: 172.18.8.27
+    labels:
+      alloy.enable_logging: "true"
+      kuma.__monitor: '{"name": "OpenCloud Yjs", "group": "drive"}'
+      wud.trigger.dockercompose.enabled: "false"
+      wud.display.icon: "sh:opencloud"
+      wud.link.doc: "https://docs.yjs.dev/"
+      wud.link.changelog: "https://hub.docker.com/r/opencloudeu/yjs/tags"
+      wud.link.upstream: "https://github.com/yjs/yjs"

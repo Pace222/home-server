@@ -1,6 +1,6 @@
 services:
   grafana:
-    image: grafana/grafana:12.4.0
+    image: grafana/grafana:13.4.0@sha256:39ea0b320e028714b493a24fe8b3fc6223bbced72c3af22016fa485e74c0d2f5
     container_name: grafana
     user: 1196:1196
     read_only: true
@@ -46,7 +46,7 @@ services:
       wud.link.upstream: "https://github.com/grafana/grafana"
 
   db:
-    image: mariadb:11.8.3
+    image: mariadb:13.1.2@sha256:430ac7555f97779cb7aed55773932ef4abda8c42463e650c8086b4f8b6947806
     container_name: grafana-db
     user: 2196:2196
     read_only: true

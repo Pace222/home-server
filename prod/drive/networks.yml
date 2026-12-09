@@ -7,3 +7,9 @@ networks:
       config:
         - subnet: 172.18.8.16/29
           gateway: 172.18.8.17
+  opencloud-yjs:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.18.8.24/29
+          gateway: 172.18.8.25

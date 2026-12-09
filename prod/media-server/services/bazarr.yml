@@ -1,6 +1,6 @@
 services:
   bazarr:
-    image: ghcr.io/hotio/bazarr:nightly-1.5.7-beta.47
+    image: ghcr.io/hotio/bazarr:release-v1.6.2@sha256:4e6e083640c147fcb43792b47b10c11233a7c5c34a91a2b9efb70159416bd5eb
     container_name: bazarr
     # user: 15187:65537 # set below
     # read_only: true # doesn't work otherwise

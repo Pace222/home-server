@@ -1,6 +1,6 @@
 services:
   uptime:
-    image: louislam/uptime-kuma:2.2.0-slim-rootless
+    image: louislam/uptime-kuma:2.5.13-slim-rootless@sha256:095cd15bbd8cb5dee65bdfa52456eabbe0e6b8985341250d6632769b08ba30b2
     container_name: uptime
     user: 1189:1189
     read_only: true
@@ -27,7 +27,7 @@ services:
       wud.link.upstream: "https://github.com/louislam/uptime-kuma"
 
   uptime-db:
-    image: mariadb:12.2.2
+    image: mariadb:13.1.2@sha256:430ac7555f97779cb7aed55773932ef4abda8c42463e650c8086b4f8b6947806
     container_name: uptime-db
     user: 2189:2189
     read_only: true

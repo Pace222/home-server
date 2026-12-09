@@ -2,7 +2,7 @@ services:
   # The actual Uptime Kuma runs on the STATUS VM
 
   autokuma:
-    image: ghcr.io/bigboot/autokuma:sha-8ebbd9c
+    image: ghcr.io/bigboot/autokuma:2.1.0-rc.2@sha256:5346da10420da520a7e5d9f52345c71cf6923ceab922b9017078b684fda86769
     container_name: autokuma
     user: 3189:3189
     read_only: true
@@ -92,7 +92,7 @@ services:
       kuma.drive.group.name: "Drive"
 
   uptime-dockerproxy:
-    image: tecnativa/docker-socket-proxy:v0.4.2
+    image: tecnativa/docker-socket-proxy:3.4@sha256:0030b50fc00e388977c2bc037ccce15715bf41c9b2a73560ab801d7517c72420
     container_name: uptime-dockerproxy
     user: 0:0 # required to read docker socket
     read_only: true

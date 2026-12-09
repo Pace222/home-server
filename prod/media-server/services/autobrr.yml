@@ -1,6 +1,6 @@
 services:
   autobrr:
-    image: ghcr.io/autobrr/autobrr:v1.72.1
+    image: ghcr.io/autobrr/autobrr:v1.92.0@sha256:7d9d81f003c17e543130a8f3c294f37488189fcfc61e01b84a57cbcf69e70f3d
     container_name: autobrr
     user: 13187:13187
     read_only: true

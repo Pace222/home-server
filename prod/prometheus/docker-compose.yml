@@ -1,6 +1,6 @@
 services:
   prometheus:
-    image: prom/prometheus:v3.6.0
+    image: prom/prometheus:v3.16.0-distroless@sha256:b3e1df0b7003c8222c9f79e679b2ec9c8f993803d36839d7f139eef5cc64119b
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
       - "--storage.tsdb.path=/prometheus"
@@ -45,8 +45,6 @@ services:
         ipv4_address: 172.21.14.2
       prom-opencloud:
         ipv4_address: 172.21.15.2
-      prom-collaboration:
-        ipv4_address: 172.21.16.2
       prom-collabora:
         ipv4_address: 172.21.17.2
       prom-ntfy:
@@ -71,7 +69,7 @@ services:
       wud.link.upstream: "https://github.com/prometheus/prometheus"
 
   prom-json-exporter:
-    image: quay.io/prometheuscommunity/json-exporter:v0.8.0
+    image: quay.io/prometheuscommunity/json-exporter:v0.8.0@sha256:a314db88543ef9be5ec4960b22fd1962737e316964e45aa02d6576f97b265b5b
     command:
       - "--config.file=/config.yml"
     container_name: prom-json-exporter
@@ -122,8 +120,6 @@ networks:
   prom-unpackerr:
     external: true
   prom-opencloud:
-    external: true
-  prom-collaboration:
     external: true
   prom-collabora:
     external: true

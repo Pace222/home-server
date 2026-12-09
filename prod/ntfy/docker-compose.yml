@@ -1,6 +1,6 @@
 services:
   ntfy:
-    image: binwiederhier/ntfy:v2.23.0
+    image: binwiederhier/ntfy:v2.38.4@sha256:109bdc09ada118b9664f1c768b005501ba35a40d7989f26b51751ef5f16e542f
     command:
       - serve
     container_name: ntfy
@@ -65,7 +65,7 @@ services:
       wud.link.upstream: "https://github.com/binwiederhier/ntfy"
 
   postgresql:
-    image: docker.io/library/postgres:18-alpine
+    image: docker.io/library/postgres:19.0-alpine3.25@sha256:376cef3def623f3602935ddaa9895ed1058dab82d1e62723818fa2b98c0945fe
     container_name: ntfy-postgresql
     user: 21810:21810
     read_only: true
@@ -78,6 +78,7 @@ services:
       ntfy-postgresql:
         ipv4_address: 172.18.10.19
     tmpfs:
+      - /tmp
       - /var/run/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]

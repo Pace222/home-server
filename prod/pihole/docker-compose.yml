@@ -1,6 +1,6 @@
 services:
   pihole:
-    image: pihole/pihole:2025.08.0
+    image: pihole/pihole:2026.09.0@sha256:bd3fc82ee1b1473a45fc074379dcd9fd7ce3e933809c44e10c0df9b22fd5de63
     container_name: pihole
     user: 0:0 # required
     restart: unless-stopped

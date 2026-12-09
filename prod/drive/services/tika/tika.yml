@@ -1,6 +1,6 @@
 services:
   tika:
-    image: apache/tika:3.2.3.0
+    image: apache/tika:4.2.0@sha256:c33c3cf12f4e845463302db469d2e7c723b9be1385a6eee5e79bf1e179bd31da
     container_name: tika
     user: 1188:1188
     read_only: true
@@ -10,6 +10,18 @@ services:
         ipv4_address: 172.18.8.19
     tmpfs:
       - /tmp
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "bash",
+          "-c",
+          "exec 3<>/dev/tcp/127.0.0.1/9998 && printf 'GET /tika HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep '200 OK' <&3",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
     labels:
       alloy.enable_logging: "true"
       kuma.__monitor: '{"name": "Apache Tika", "group": "drive"}'

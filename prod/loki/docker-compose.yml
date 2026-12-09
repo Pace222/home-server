@@ -1,6 +1,6 @@
 services:
   loki:
-    image: grafana/loki:3.5.8
+    image: grafana/loki:3.7.11@sha256:a553c31d41ebd82bc676c87835bbfd6d7625b5382d1884fe124fc81de01c3461
     command:
       - "-config.file=/etc/loki/config.yml"
     container_name: loki
@@ -18,11 +18,8 @@ services:
     tmpfs:
       - /tmp
     healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          "wget --no-verbose --tries=1 --spider http://localhost:3100/ready || exit 1",
-        ]
+      test: ["CMD", "/usr/bin/loki", "-health"]
+      start_period: 30s
       interval: 10s
       timeout: 5s
       retries: 5
@@ -40,7 +37,7 @@ services:
       wud.link.upstream: "https://github.com/grafana/loki"
 
   alloy:
-    image: grafana/alloy:v1.11.3
+    image: grafana/alloy:v1.22.0@sha256:f520f92be9ec37af83df426692d578411f039b0663e0456812c8f39015af8f8f
     container_name: alloy
     user: 0:0 # required to read docker socket
     read_only: true

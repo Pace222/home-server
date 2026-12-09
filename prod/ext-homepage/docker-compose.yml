@@ -21,7 +21,6 @@ services:
       - ${CONFIGS_DIR:?}/webmedia/icons/dabloon.png:/app/public/icons/dabloon.png:ro
       - ${CONFIGS_DIR:?}/webmedia/icons/homepage-favicon.ico:/app/public/favicon.ico:ro
       - ${CONFIGS_DIR:?}/webmedia/icons/homepage-favicon.ico:/app/public/favicon-32x32.png:ro
-      - ${FAST_VOLUMES:?}/ext-homepage/writable:/app/.next/server/pages
     networks:
       net-ext-homepage:
         ipv4_address: 172.18.2.4
@@ -44,7 +43,7 @@ services:
       wud.link.upstream: "https://github.com/gethomepage/homepage"
 
   ext-homepage-dockerproxy:
-    image: tecnativa/docker-socket-proxy:v0.4.1
+    image: tecnativa/docker-socket-proxy:3.4@sha256:0030b50fc00e388977c2bc037ccce15715bf41c9b2a73560ab801d7517c72420
     container_name: ext-homepage-dockerproxy
     user: 0:0 # required to read docker socket
     read_only: true

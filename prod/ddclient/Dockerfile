@@ -1,4 +1,4 @@
-FROM linuxserver/ddclient:4.0.0
+FROM linuxserver/ddclient:4.0.0@sha256:fe0aff6d337780c904d7654105aebea7347ed4f7fcf0c3940f0b434bc932f836
 ARG MY_DOMAIN
 
 WORKDIR /config

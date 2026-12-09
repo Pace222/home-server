@@ -1,6 +1,6 @@
 services:
   sonarr:
-    image: ghcr.io/hotio/sonarr:release-4.0.16.2944
+    image: ghcr.io/hotio/sonarr:release-4.0.20.3014@sha256:16f1639d1a3e503dbca2b130986513958690f5378f59071c47ba4cbc9894781b
     container_name: sonarr
     # user: 9187:65537 # set below
     # read_only: true # doesn't work otherwise

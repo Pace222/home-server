@@ -1,6 +1,6 @@
 services:
   prowlarr:
-    image: ghcr.io/hotio/prowlarr:release-2.3.0.5236
+    image: ghcr.io/hotio/prowlarr:release-3.1.0.5799@sha256:0120917e7c02b2afcb1a90a0549b3cbd20365ff6270648c39ba22f8dea60001d
     container_name: prowlarr
     # user: 3187:3187 # set below
     # read_only: true # doesn't work otherwise
@@ -43,7 +43,7 @@ services:
       wud.link.upstream: "https://github.com/Prowlarr/Prowlarr"
 
   flaresolverr:
-    image: ghcr.io/flaresolverr/flaresolverr:v3.4.6
+    image: ghcr.io/flaresolverr/flaresolverr:v3.5.2@sha256:4ad0ed7de64622f9823594bf7bc237149158fca881f875aafbdd8456f6467134
     container_name: flaresolverr
     # user: 4187:4187 # doesn't work otherwise
     # read_only: true # doesn't work otherwise

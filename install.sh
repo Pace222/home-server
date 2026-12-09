@@ -178,7 +178,7 @@ create_networks() {
     docker network create --internal --subnet=172.21.13.0/24 --gateway=172.21.13.1 prom-int-homepage
     docker network create --internal --subnet=172.21.14.0/24 --gateway=172.21.14.1 prom-unpackerr
     docker network create --internal --subnet=172.21.15.0/24 --gateway=172.21.15.1 prom-opencloud
-    docker network create --internal --subnet=172.21.16.0/24 --gateway=172.21.16.1 prom-collaboration
+    # 172.21.16.0/24 used to be used by prom-collaboration
     docker network create --internal --subnet=172.21.17.0/24 --gateway=172.21.17.1 prom-collabora
     docker network create --internal --subnet=172.21.18.0/24 --gateway=172.21.18.1 prom-ntfy
     docker network create --internal --subnet=172.21.19.0/24 --gateway=172.21.19.1 prom-immich

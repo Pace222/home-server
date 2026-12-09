@@ -1,6 +1,6 @@
 services:
   radarr:
-    image: ghcr.io/hotio/radarr:release-6.0.4.10291
+    image: ghcr.io/hotio/radarr:release-7.0.3.10918@sha256:4eded1992ef54c176e93958ceb8fb83baaf6fb5ea8b91c1ba8db342374600713
     container_name: radarr
     # user: 2187:65537 # set below
     # read_only: true # doesn't work otherwise

@@ -4,3 +4,4 @@ include:
   - services/opencloud/opencloud.yml
   - services/collabora/collabora.yml
   - services/tika/tika.yml
+  - services/yjs/yjs.yml

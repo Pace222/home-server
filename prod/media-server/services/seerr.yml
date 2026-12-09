@@ -1,6 +1,6 @@
 services:
   seerr:
-    image: ghcr.io/seerr-team/seerr:preview-new-oidc
+    image: ghcr.io/seerr-team/seerr:preview-new-oidc@sha256:7d7e74c674049ae70012181f4d60f958ccdc211307f765a224eada2c824d6b04
     container_name: seerr
     user: 7187:7187
     read_only: true
@@ -45,12 +45,12 @@ services:
       homepage.icon: "jellyseerr.png"
       homepage.href: "https://requests.tv.${MY_DOMAIN:?}"
       homepage.description: "Seerr is a media request and management system for Jellyfin."
-      homepage.instance.internal.widget.type: "jellyseerr"
+      homepage.instance.internal.widget.type: "seerr"
       homepage.instance.internal.widget.url: "https://requests.tv.${MY_DOMAIN:?}"
       homepage.instance.internal.widget.key: "${INT_HOMEPAGE_SEERR_API_KEY:?}"
       homepage.instance.internal.widget.fields: '["pending", "approved", "issues"]'
       homepage.weight: "150"
-      kuma.__monitor: '{"name": "Jellyseerr", "url": "https://requests.tv.${MY_DOMAIN:?}/login", "group": "media"}'
+      kuma.__monitor: '{"name": "Seerr", "url": "https://requests.tv.${MY_DOMAIN:?}/login", "group": "media"}'
       wud.display.icon: "sh:seerr"
       wud.link.doc: "https://docs.seerr.dev/"
       wud.link.changelog: "https://github.com/seerr-team/seerr/releases"

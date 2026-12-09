@@ -1,6 +1,6 @@
 services:
   recyclarr:
-    image: ghcr.io/recyclarr/recyclarr:7.5.2
+    image: ghcr.io/recyclarr/recyclarr:9.0.0@sha256:3e28a457efb96e4d6ca6ad51467535cc5108626a6146fcdda26d20ce4f6c06fd
     container_name: recyclarr
     user: 8187:8187
     read_only: true
@@ -14,8 +14,11 @@ services:
       - ${SECRETS_DIR:?}/media-server/recyclarr/.env
     environment:
       TZ: "Europe/Zurich"
+      RECYCLARR_DATA_DIR: "/data" # Purposefully not persisted (no need to)
+      RECYCLARR_STATE_DIR: "/state"
     volumes:
-      - ${CONFIGS_DIR:?}/media-server/recyclarr:/config
+      - ${SLOW_VOLUMES:?}/media-server/recyclarr/config:/config:ro
+      - ${SLOW_VOLUMES:?}/media-server/recyclarr/state:/state
     networks:
       net-int-media:
         ipv4_address: 172.19.8.7
@@ -23,6 +26,7 @@ services:
         ipv4_address: 172.19.8.150
     tmpfs:
       - /tmp
+      - /data:uid=8187,gid=8187
     labels:
       alloy.enable_logging: "true"
       homepage.group: "Media"

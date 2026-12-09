@@ -1,6 +1,6 @@
 services:
   qbittorrent:
-    image: ghcr.io/hotio/qbittorrent:release-5.1.4
+    image: ghcr.io/hotio/qbittorrent:release-5.1.4@sha256:f40835e58052455e69247f25b07b2d27fd73bfc37d6cef35fdf1b160a29fb154
     container_name: qbittorrent
     # user: 5187:65537 # set below
     # read_only: true # doesn't work otherwise
@@ -52,7 +52,7 @@ services:
       wud.link.upstream: "https://github.com/qbittorrent/qBittorrent"
 
   qui:
-    image: ghcr.io/autobrr/qui:v1.10.0
+    image: ghcr.io/autobrr/qui:v1.37.0@sha256:898d89bd4bfd0fed52c1aa9a8bd0a138477d36954e39597d85733a441f5a084b
     container_name: qui
     user: 6187:6187
     read_only: true
@@ -97,7 +97,7 @@ services:
       wud.link.upstream: "https://github.com/autobrr/qui"
 
   qbit_manage:
-    image: ghcr.io/stuffanthings/qbit_manage:v4.12.0
+    image: ghcr.io/stuffanthings/qbit_manage:v5.0.0@sha256:9193d36d157ffd9b34ee4bea0f7d39fd5fced899c4bb4b7775c793c6aaa60f51
     container_name: qbit_manage
     user: 17187:17187
     read_only: true
@@ -116,6 +116,8 @@ services:
     networks:
       net-int-media:
         ipv4_address: 172.19.8.9
+      qbit_manage-out:
+        ipv4_address: 172.19.8.158
     tmpfs:
       - /tmp
     labels:
@@ -151,3 +153,8 @@ networks:
       config:
         - subnet: 172.19.8.144/30
           gateway: 172.19.8.145
+  qbit_manage-out:
+    ipam:
+      config:
+        - subnet: 172.19.8.156/30
+          gateway: 172.19.8.157

@@ -75,10 +75,6 @@ scrape_configs:
     static_configs:
       - targets: ["opencloud:9205"]
 
-  - job_name: "collaboration"
-    static_configs:
-      - targets: ["collaboration:9304"]
-
   - job_name: "collabora"
     static_configs:
       - targets: ["collabora:9980"]

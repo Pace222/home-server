@@ -1,6 +1,6 @@
 services:
   opencloud:
-    image: opencloudeu/opencloud:4.0.3
+    image: opencloudeu/opencloud-rolling:9.3.0@sha256:3275456e4a1b9a00cf115f6be4ce3cc2a64874bbe91603939019bf9a326fb08f
     command: ["-c", "opencloud init || true; opencloud server"]
     entrypoint:
       - /bin/sh
@@ -8,11 +8,14 @@ services:
     user: 65540:65540 # host's `opencloud` <-> container's 65540
     read_only: true
     restart: unless-stopped
+    depends_on:
+      tika:
+        condition: service_healthy
     env_file:
       - ${SECRETS_DIR:?}/drive/opencloud/.env
     environment:
       ### OPENCLOUD CONFIGURATION BELOW ###
-      OC_ADD_RUN_SERVICES: "notifications"
+      OC_ADD_RUN_SERVICES: "notifications,collaboration"
       OC_URL: "https://${OC_SUBDOMAIN:?}.${MY_DOMAIN:?}"
       OC_LOG_LEVEL: "${LOG_LEVEL:?}"
       OC_LOG_COLOR: "false"
@@ -34,10 +37,15 @@ services:
       ### OPENCLOUD CONFIGURATION ABOVE ###
       ### COLLABORA CONFIGURATION BELOW ###
       COLLABORA_DOMAIN: "${COLLABORA_SUBDOMAIN:?}.${MY_DOMAIN:?}"
-      NATS_NATS_HOST: "0.0.0.0"
-      GATEWAY_GRPC_ADDR: "0.0.0.0:9142"
       FRONTEND_APP_HANDLER_SECURE_VIEW_APP_ADDR: "eu.opencloud.api.collaboration"
       GRAPH_AVAILABLE_ROLES: "b1e2218d-eef8-4d4c-b82d-0f1a1b48f3b5,a8d5fe5e-96e3-418d-825b-534dbdf22b99,fb6c3e19-e378-47e5-b277-9732f9de6e21,58c63c02-1d89-4572-916a-870abc5a1b7d,2d00ce52-1fc2-4dbc-8b95-a73b73395f5a,1c996275-f1c9-4e71-abdf-a42f6495e960,312c0871-5ef7-4b3a-85b6-0e4074c64049,aa97fe03-7980-45ac-9e50-b325749fd7e6"
+      COLLABORATION_WOPI_SRC: "https://${OC_SUBDOMAIN:?}.${MY_DOMAIN:?}"
+      COLLABORATION_APP_NAME: "CollaboraOnline"
+      COLLABORATION_APP_PRODUCT: "Collabora"
+      COLLABORATION_APP_ADDR: "https://${COLLABORA_SUBDOMAIN:?}.${MY_DOMAIN:?}"
+      COLLABORATION_APP_ICON: "https://${COLLABORA_SUBDOMAIN:?}.${MY_DOMAIN:?}/favicon.ico"
+      COLLABORATION_APP_INSECURE: "false"
+      COLLABORATION_CS3API_DATAGATEWAY_INSECURE: "false"
       ### COLLABORA CONFIGURATION ABOVE ###
       ### TIKA CONFIGURATION BELOW ###
       SEARCH_EXTRACTOR_TYPE: "tika"
@@ -61,11 +69,11 @@ services:
       GRAPH_USERNAME_MATCH: "none"
       FRONTEND_READONLY_USER_ATTRIBUTES: "user.onPremisesSamAccountName,user.displayName,user.mail,user.passwordProfile,user.accountEnabled,user.appRoleAssignments"
       WEB_OPTION_ACCOUNT_EDIT_LINK_HREF: "https://auth.${PROD_DOMAIN:?}/if/user/#/settings"
+      WEB_OPTION_YJS_SERVER_URL: "wss://${OC_SUBDOMAIN:?}.${MY_DOMAIN:?}/yjs"
       WEB_OIDC_SCOPE: "openid profile email offline_access"
       ### IDP CONFIGURATION ABOVE ###
       ### CUSTOM CONFIGURATION BELOW ###
       FRONTEND_DISABLE_RADICALE: "true"
-      PROXY_HTTP_ADDR: "172.18.8.4:9200"
       PROXY_DEBUG_ADDR: "172.21.15.3:9205"
       ### CUSTOM CONFIGURATION ABOVE ###
     volumes:
@@ -78,6 +86,8 @@ services:
         ipv4_address: 172.18.8.4
       opencloud-tika:
         ipv4_address: 172.18.8.18
+      opencloud-yjs:
+        ipv4_address: 172.18.8.26
       opencloud-out:
         ipv4_address: 172.18.8.130
     labels:

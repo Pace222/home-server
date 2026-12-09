@@ -214,19 +214,6 @@ drive.{$MY_DOMAIN} {
     }
 }
 
-wopi.{$MY_DOMAIN} {
-    import security
-    import no-crawl-no-index
-    import error-handling
-
-    log
-    encode
-
-    route {
-        reverse_proxy collaboration:9300
-    }
-}
-
 office.{$MY_DOMAIN} {
     header >Cross-Origin-Resource-Policy same-site # OpenCloud requires to frame Collabora
 

@@ -1,6 +1,6 @@
 services:
   postgresql:
-    image: docker.io/library/postgres:16-alpine
+    image: docker.io/library/postgres:16.16-alpine3.25@sha256:5d522d0586817f1c679d9ae2c1952fc2989fefe65d48738982b48501c558f6ee
     container_name: authentik-postgresql
     user: 1184:1184
     read_only: true
@@ -30,7 +30,7 @@ services:
       wud.link.upstream: "https://github.com/postgres/postgres"
 
   server:
-    image: ghcr.io/goauthentik/server:2026.5.2
+    image: ghcr.io/goauthentik/server:2026.11.0-distroless@sha256:e24c0de0d82f8f9c541069cf03ffabf81dfa64e98281fff7a18ff8f1483d293c
     command: server
     container_name: authentik-server
     user: 3184:184
@@ -73,7 +73,7 @@ services:
       wud.link.upstream: "https://github.com/goauthentik/authentik"
 
   worker:
-    image: ghcr.io/goauthentik/server:2026.5.2
+    image: ghcr.io/goauthentik/server:2026.11.0-distroless@sha256:e24c0de0d82f8f9c541069cf03ffabf81dfa64e98281fff7a18ff8f1483d293c
     command: worker
     container_name: authentik-worker
     user: 4184:184

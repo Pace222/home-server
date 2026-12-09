@@ -1,6 +1,6 @@
 services:
   immich-server:
-    image: ghcr.io/immich-app/immich-server:v3.1.0
+    image: ghcr.io/immich-app/immich-server:v3.4.2@sha256:17eee2e51be12fe7c2d0bc0b5a851c5ffbdf62fca97b975373df7c5d62a13b4b
     container_name: immich-server
     user: 65541:65541 # host's `immich` <-> container's 65541
     group_add:
@@ -51,7 +51,7 @@ services:
       wud.link.upstream: "https://github.com/immich-app/immich"
 
   immich-ml:
-    image: ghcr.io/immich-app/immich-machine-learning:v3.1.0
+    image: ghcr.io/immich-app/immich-machine-learning:v3.4.2@sha256:72db2089878746176c1a5083272cd2d73e4270f839596b42bdf6b12887bbbb89
     container_name: immich-ml
     user: 21811:21811
     read_only: true
@@ -78,7 +78,7 @@ services:
       wud.link.upstream: "https://github.com/immich-app/immich"
 
   immich-redis:
-    image: docker.io/valkey/valkey:9@sha256:8e8d64b405ce18f41b8e5ee20aa4687a8ed0022d1298f2ce31cdcf3a76e09411
+    image: docker.io/valkey/valkey:9@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd
     container_name: immich-redis
     user: 31811:31811
     read_only: true

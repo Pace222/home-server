@@ -257,8 +257,6 @@ qmanage.{$MY_DOMAIN} {
     encode
 
     route {
-        import authenticate
-
         import csp {
             vars {
                 ignore me

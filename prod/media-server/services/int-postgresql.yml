@@ -1,6 +1,6 @@
 services:
   int-postgresql:
-    image: docker.io/library/postgres:18-alpine
+    image: docker.io/library/postgres:19.0-alpine3.25@sha256:376cef3def623f3602935ddaa9895ed1058dab82d1e62723818fa2b98c0945fe
     container_name: media-int-postgresql
     user: 12187:12187
     read_only: true

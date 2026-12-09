@@ -1,6 +1,6 @@
 services:
   scraparr:
-    image: ghcr.io/thecfu/scraparr:2.2.5
+    image: ghcr.io/thecfu/scraparr:3.2.1@sha256:3019adb299a5a4ed4bcee79df6d2d67dc02b64a9b622578ccfd4d68ceff23e08
     container_name: scraparr
     user: 14187:14187
     read_only: true
@@ -24,7 +24,7 @@ services:
       SONARR_URL: "http://sonarr:8989"
       BAZARR_URL: "http://bazarr:6767"
       PROWLARR_URL: "http://prowlarr:9696"
-      JELLYSEERR_URL: "http://seerr:5055"
+      SEERR_URL: "http://seerr:5055"
     networks:
       prom-scraparr:
         ipv4_address: 172.21.12.3
