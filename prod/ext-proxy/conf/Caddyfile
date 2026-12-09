@@ -187,6 +187,7 @@ requests.tv.{$MY_DOMAIN} {
         import csp {
             vars {
                 csp-frame-ancestors "tv.{$MY_DOMAIN}" # Requests tab in Jellyfin requires to frame Seerr
+                csp-script-src "'self' 'unsafe-inline'"
                 csp-style-src "'self' 'unsafe-inline'"
                 csp-img-src "'self' data: https://*" # Movies/series come from various sources
                 csp-font-src "'self' fonts.gstatic.com"
