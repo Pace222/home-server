@@ -16,6 +16,7 @@ services:
       AUTOKUMA__KUMA__URL: https://status.${MY_DOMAIN:?}
       AUTOKUMA__DOCKER__HOSTS: "tcp://uptime-dockerproxy:2375"
       AUTOKUMA__FILES__ENABLED: "false"
+      AUTOKUMA__DELETE_GRACE_PERIOD: "3600"
       AUTOKUMA__DEFAULT_SETTINGS: |-
         docker.docker_host: 3
         docker.docker_container: {{ container_name }}
