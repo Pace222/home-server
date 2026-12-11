@@ -23,22 +23,27 @@ services:
       WUD_WATCHER_PROD_PORT: "2375"
       WUD_WATCHER_PROD_WATCHEVENTS: "true"
       WUD_WATCHER_PROD_INCLUDE: "label:^com.docker.compose" # Don't watch standalone containers, only compose stacks
+      WUD_WATCHER_PROD_DELAY: "1w"
       WUD_WATCHER_MGMT_HOST: "${MGMT_IP:?}"
       WUD_WATCHER_MGMT_PORT: "2375"
       WUD_WATCHER_MGMT_WATCHEVENTS: "true"
       WUD_WATCHER_MGMT_INCLUDE: "label:^com.docker.compose" # Don't watch standalone containers, only compose stacks
+      WUD_WATCHER_MGMT_DELAY: "1w"
       WUD_WATCHER_STATUS_HOST: "${STATUS_IP:?}"
       WUD_WATCHER_STATUS_PORT: "2375"
       WUD_WATCHER_STATUS_WATCHEVENTS: "true"
       WUD_WATCHER_STATUS_INCLUDE: "label:^com.docker.compose" # Don't watch standalone containers, only compose stacks
+      WUD_WATCHER_STATUS_DELAY: "1w"
       WUD_WATCHER_TUNADRI_HOST: "${TUNADRI_IP:?}"
       WUD_WATCHER_TUNADRI_PORT: "2375"
       WUD_WATCHER_TUNADRI_WATCHEVENTS: "true"
       WUD_WATCHER_TUNADRI_INCLUDE: "label:^com.docker.compose" # Don't watch standalone containers, only compose stacks
+      WUD_WATCHER_TUNADRI_DELAY: "1w"
       WUD_WATCHER_VPNLAN_HOST: "${VPNLAN_IP:?}"
       WUD_WATCHER_VPNLAN_PORT: "2375"
       WUD_WATCHER_VPNLAN_WATCHEVENTS: "true"
       WUD_WATCHER_VPNLAN_INCLUDE: "label:^com.docker.compose" # Don't watch standalone containers, only compose stacks
+      WUD_WATCHER_VPNLAN_DELAY: "1w"
 
       # Triggers are set in the triggers.env file
       # Below are because of environment variables expansion
