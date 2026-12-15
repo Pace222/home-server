@@ -78,7 +78,7 @@ services:
     read_only: true
     restart: unless-stopped
     volumes:
-      - ${CONFIGS_DIR:?}/prom-json-exporter/json-exporter.yml:/config.yml:ro
+      - ${SLOW_VOLUMES:?}/prometheus/prom-json-exporter/json-exporter.yml:/config.yml:ro
     networks:
       prom-json-exporter:
         ipv4_address: 172.21.255.4
