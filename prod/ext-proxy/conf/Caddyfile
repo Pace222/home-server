@@ -256,6 +256,7 @@ ntfy.{$MY_DOMAIN} {
         import csp {
             vars {
                 csp-default-src "'self' auth.{$PROD_DOMAIN}"
+                csp-script-src "'self' auth.{$PROD_DOMAIN} 'unsafe-inline'"
                 csp-style-src "'self' auth.{$PROD_DOMAIN} 'unsafe-inline'"
                 csp-img-src "'self' data: https://*" # Movies/series come from various sources
             }
