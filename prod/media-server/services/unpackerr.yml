@@ -33,6 +33,10 @@ services:
       homepage.description: "Unpackerr automatically extracts downloaded archives and organizes the extracted files for Sonarr and Radarr to import."
       homepage.weight: "267"
       kuma.__monitor: '{"name": "Unpackerr", "group": "media"}'
+      wud.display.icon: "https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/unpackerr.png"
+      wud.link.doc: "https://unpackerr.zip/"
+      wud.link.changelog: "https://github.com/Unpackerr/unpackerr/releases"
+      wud.link.upstream: "https://github.com/Unpackerr/unpackerr"
 
 networks:
   prom-unpackerr:
