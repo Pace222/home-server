@@ -68,6 +68,9 @@ scrape_configs:
       - targets: ["scraparr:7100"]
 
   - job_name: "unpackerr"
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/secrets/api-keys/unpackerr
     static_configs:
       - targets: ["unpackerr:5656"]
 

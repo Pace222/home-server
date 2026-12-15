@@ -11,6 +11,7 @@ services:
     restart: unless-stopped
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ${SLOW_VOLUMES:?}/prometheus/api-keys:/etc/prometheus/secrets/api-keys:ro
       - ${SLOW_VOLUMES:?}/prometheus/data:/prometheus
     networks:
       prom-json-exporter:

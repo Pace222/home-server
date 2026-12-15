@@ -249,6 +249,33 @@ bazarr.{$MY_DOMAIN} {
     }
 }
 
+unpackerr.{$MY_DOMAIN} {
+    import security
+    import error-handling
+
+    log
+    encode
+
+    route {
+        import authenticate {
+            vars auth-username true
+        }
+
+        import csp {
+            vars {
+                csp-script-src "'self' 'unsafe-inline'"
+                csp-img-src "'self' data:"
+            }
+        }
+
+        reverse_proxy /api* unpackerr:5656
+
+        reverse_proxy unpackerr:5656 {
+            import forward-proxy-error
+        }
+    }
+}
+
 qmanage.{$MY_DOMAIN} {
     import security
     import error-handling
